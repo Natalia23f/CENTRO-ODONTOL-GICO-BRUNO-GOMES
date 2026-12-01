@@ -279,4 +279,12 @@ function commitClinicorpImport(){let months=[...new Set(clinicorpRows.map(x=>x.d
 
 function exportCSV(){let arr=list(),cols=['date','name','phone','channel','origin','procedure','quote','discount','last','next','status','notes','closeDate','closed'];let labels=['Data cadastro','Paciente','Telefone','Canal','Origem do paciente','Procedimento','Orçamento','Desconto (R$)','Último contato','Próximo follow-up','Etapa','Observações','Data fechamento','Valor fechado'];let lines=[labels,...arr.map(x=>cols.map(k=>x[k]??''))].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');let blob=new Blob(['\ufeff'+lines],{type:'text/csv;charset=utf-8;'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='CRM_'+monthNames[Number(monthKey())-1]+'.csv';a.click();URL.revokeObjectURL(a.href)}
 startApp();
-</script></body></html>
+</script></body><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://mtpibtborqnncnljvecr.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_rFWkU7csdlW8flJwEUom3A_ecxnTC9p";
+
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  console.log("Conectado ao Supabase!", supabase);
+</script></html>
